@@ -1,0 +1,12 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+*.xlsx
+*.tmp
+*.log
+test-results/
+playwright-report/
+.DS_Store
+.vscode/

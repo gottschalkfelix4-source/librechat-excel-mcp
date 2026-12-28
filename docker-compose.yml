@@ -1,0 +1,27 @@
+services:
+  excel-mcp:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    stop_grace_period: 35s
+    environment:
+      DATA_DIR: /data/workbooks
+      REQUIRE_USER_ID: "true"
+      DOWNLOAD_ORIGIN: "${DOWNLOAD_ORIGIN:-}"
+    volumes:
+      - workbooks:/data/workbooks
+    networks:
+      librechat:
+        aliases: [excel-mcp]
+
+volumes:
+  workbooks:
+
+networks:
+  librechat:
+    external: true
+    name: librechat-stack_default

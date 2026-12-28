@@ -1,0 +1,393 @@
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --chrome: #f5f7f6;
+  --ink: #202a26;
+  --muted: #56655e;
+  --rule: #dce2de;
+  --accent: #11734d;
+  --tint: #dff3ea;
+  --warn: #9c4a0b;
+  --error: #b42327;
+  font:
+    14px/1.35 system-ui,
+    sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1e;
+    --chrome: #28292b;
+    --ink: #f4f4f5;
+    --muted: #bac2be;
+    --rule: #404244;
+    --accent: #72dfb8;
+    --tint: #193e32;
+    --warn: #ffc078;
+    --error: #ff9696;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body,
+p {
+  margin: 0;
+}
+main {
+  position: relative;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 5px;
+}
+button,
+header,
+footer,
+.tools,
+.formula,
+.pages,
+.tabs,
+.filename,
+.waiting,
+[role="alert"],
+form > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+button {
+  cursor: pointer;
+  justify-content: center;
+  white-space: nowrap;
+  padding: 6px 9px;
+  min-height: 31px;
+  font-size: 13px;
+  font-weight: 500;
+}
+button:hover:not(:disabled),
+button[aria-pressed="true"],
+button[aria-selected="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+button.primary,
+button.danger {
+  background: #11734d;
+  color: white;
+  border-color: transparent;
+}
+button.danger {
+  background: #ad2026;
+}
+button:is(.primary, .danger):hover:not(:disabled) {
+  background: #13593e;
+  color: white;
+}
+button.danger:hover:not(:disabled) {
+  background: #901c20;
+}
+button > svg:only-child,
+svg {
+  flex: none;
+}
+.waiting {
+  min-height: 112px;
+  justify-content: center;
+  padding: 24px;
+}
+header {
+  padding: 10px 12px;
+  flex-wrap: wrap;
+}
+.filename {
+  flex: 1 1 115px;
+  min-width: 0;
+  gap: 8px;
+}
+.filename svg {
+  width: 21px;
+  height: 21px;
+  color: var(--accent);
+}
+strong {
+  font-size: 15px;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+[role="status"],
+.pages {
+  color: var(--muted);
+  font-size: 12px;
+}
+.unsaved {
+  color: var(--warn);
+  font-weight: 550;
+}
+.tools,
+footer {
+  padding: 3px 8px;
+  background: var(--chrome);
+  border-top: 1px solid var(--rule);
+  gap: 2px;
+}
+.tools {
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+}
+.tools button,
+footer button,
+[role="alert"] button {
+  background: transparent;
+  border: 0;
+  padding: 5px 8px;
+  min-width: 32px;
+}
+.tools b {
+  font-size: 15px;
+}
+.pages {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  gap: 3px;
+}
+.formula {
+  gap: 0;
+  border-bottom: 1px solid var(--rule);
+}
+output {
+  text-align: center;
+  font-weight: 600;
+  min-width: 72px;
+  border-right: 1px solid var(--rule);
+  color: var(--accent);
+}
+i {
+  color: var(--muted);
+  padding: 0 10px;
+  font-size: 16px;
+}
+.formula input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border: none;
+  border-radius: 0;
+  padding: 0 8px;
+  font:
+    13px ui-monospace,
+    monospace;
+}
+[role="alert"] {
+  padding: 4px 8px 4px 12px;
+  border-bottom: 1px solid var(--rule);
+  justify-content: space-between;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.error {
+  color: var(--error);
+}
+.notice {
+  color: var(--accent);
+}
+.grid {
+  height: 350px;
+  overflow: auto;
+  outline: none;
+  contain: layout paint;
+  scrollbar-width: thin;
+  font-variant-numeric: tabular-nums;
+  overscroll-behavior: contain;
+}
+.line {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  grid-template-columns: var(--cols);
+  height: 29px;
+}
+.line > div {
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  height: 29px;
+  padding: 0 8px;
+  line-height: 28px;
+  font-size: 13px;
+  user-select: none;
+}
+.line [role$="header"] {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  background: var(--chrome);
+  color: var(--muted);
+}
+.line > div:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+.line .lit {
+  background: var(--tint);
+  color: var(--accent);
+}
+.letters {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+.fixed {
+  position: sticky;
+  top: 29px;
+  z-index: 3;
+  background: var(--bg);
+}
+.fixed > div {
+  border-bottom-color: var(--accent);
+}
+[role="gridcell"] {
+  cursor: cell;
+  position: relative;
+}
+[role="gridcell"]:hover {
+  background: var(--chrome);
+}
+[role="gridcell"][aria-selected="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  background: var(--tint);
+  z-index: 1;
+}
+[role="gridcell"][aria-selected="true"][style*="background-color"] {
+  box-shadow: inset 0 0 0 3px #fff;
+}
+[role="gridcell"][data-formula="true"] {
+  color: var(--accent);
+}
+[role="gridcell"][data-changed="true"]::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  border: 3px solid transparent;
+  border-top-color: var(--warn);
+  border-right-color: var(--warn);
+}
+[role="gridcell"] input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  padding: 0 7px;
+  color: var(--ink);
+  border-radius: 0;
+  user-select: text;
+}
+footer {
+  padding-block: 0;
+}
+.tabs {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  gap: 0;
+}
+.tabs button {
+  border-radius: 0;
+  padding: 9px 14px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 2px solid transparent;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--bg);
+  font-weight: 600;
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+.tabs button:disabled {
+  opacity: 1;
+}
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  background: #0005;
+  display: grid;
+  place-items: center;
+}
+form {
+  width: min(320px, 94%);
+  background: var(--bg);
+  padding: 18px;
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+form input {
+  display: block;
+  width: 100%;
+  padding: 7px;
+  margin-top: 8px;
+}
+form > div {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+@media (max-width: 650px) {
+  header button span {
+    display: none;
+  }
+  header {
+    gap: 4px;
+    padding: 8px;
+  }
+  header button {
+    padding: 5px 7px;
+  }
+  .grid {
+    height: 308px;
+  }
+}
+@media (max-width: 440px) {
+  .filename {
+    flex-basis: calc(100% - 160px);
+  }
+  header button span {
+    display: inline;
+  }
+  header .primary {
+    flex-grow: 1;
+  }
+  .pages {
+    flex-grow: 1;
+    justify-content: flex-end;
+  }
+  .tools button {
+    padding-inline: 5px;
+  }
+  .formula input,
+  [role="gridcell"] input {
+    font-size: 16px;
+  }
+}

@@ -1,0 +1,30 @@
+name: Test Excel MCP
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npx playwright install --with-deps chromium --only-shell
+      - run: npm run test:browser
+      - run: docker compose config --quiet
+      - run: docker build -t excel-mcp:ci .
+      - name: Test Node 22 runtime and volume
+        run: |
+          docker run --rm -i --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --mount type=volume,dst=/data/workbooks \
+            excel-mcp:ci node --input-type=module - < tests/docker-smoke.mjs
